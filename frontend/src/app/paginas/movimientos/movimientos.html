@@ -1,0 +1,39 @@
+<main class="contenedor">
+  <h1>Movimientos de inventario</h1>
+  <p class="subtitulo">Historial de entradas, salidas y ajustes (últimos 200). Cada uno tiene su responsable.</p>
+
+  <app-avisos [error]="error()" />
+
+  <section class="tarjeta">
+    @if (movimientos().length === 0) {
+      <div class="vacio">Todavía no hay movimientos.</div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Producto</th>
+            <th class="num">Cantidad</th>
+            <th>Referencia / motivo</th>
+            <th>Responsable</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of movimientos(); track m.idMovimiento) {
+            <tr>
+              <td>{{ m.idMovimiento }}</td>
+              <td>{{ m.fecha }}</td>
+              <td><span class="etiqueta-estado" [class]="'etiqueta-estado tipo-' + m.tipo">{{ m.tipo }}</span></td>
+              <td>{{ m.producto }}</td>
+              <td class="num" [class.pos]="m.cantidad > 0" [class.neg]="m.cantidad < 0">{{ m.cantidad > 0 ? '+' + m.cantidad : m.cantidad }}</td>
+              <td>{{ m.referencia }}</td>
+              <td>{{ m.responsable }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>

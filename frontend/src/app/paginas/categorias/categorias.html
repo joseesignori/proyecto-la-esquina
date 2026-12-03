@@ -1,0 +1,33 @@
+<main class="contenedor">
+  <h1>Categorías</h1>
+  <p class="subtitulo">Agrupan los productos de la tienda.</p>
+
+  <app-avisos [ok]="ok()" [error]="error()" />
+
+  <div class="columnas">
+    <section class="tarjeta">
+      <h2>Nueva categoría</h2>
+      <form (ngSubmit)="crear()">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="60" required [(ngModel)]="nombre">
+        <div class="fila-botones">
+          <button type="submit" class="boton">Agregar</button>
+        </div>
+      </form>
+    </section>
+    <section class="tarjeta">
+      <h2>Categorías registradas</h2>
+      <table>
+        <thead><tr><th>N°</th><th>Nombre</th></tr></thead>
+        <tbody>
+          @for (c of categorias(); track c.idCategoria) {
+            <tr>
+              <td>{{ c.idCategoria }}</td>
+              <td>{{ c.nombre }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,35 @@
+<main class="contenedor">
+  <h1>{{ id === null ? 'Nuevo producto' : 'Editar producto' }}</h1>
+  <p class="subtitulo">El stock no se edita aquí: se modifica solo con ventas, entradas y ajustes.</p>
+
+  <app-avisos [error]="error()" />
+
+  <section class="tarjeta angosta">
+    <form (ngSubmit)="guardar()">
+      <label for="codigo">Código</label>
+      <input type="text" id="codigo" name="codigo" maxlength="20" required
+             [(ngModel)]="codigo" [readOnly]="id !== null">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" maxlength="100" required [(ngModel)]="nombre">
+      <label for="idCategoria">Categoría</label>
+      <select id="idCategoria" name="idCategoria" required [(ngModel)]="idCategoria">
+        <option [ngValue]="null">Seleccione…</option>
+        @for (c of categorias(); track c.idCategoria) {
+          <option [ngValue]="c.idCategoria">{{ c.nombre }}</option>
+        }
+      </select>
+      <label for="unidadMedida">Unidad de medida</label>
+      <input type="text" id="unidadMedida" name="unidadMedida" maxlength="20" required
+             placeholder="unidad, paquete, botella…" [(ngModel)]="unidadMedida">
+      <label for="precioVenta">Precio de venta (S/)</label>
+      <input type="number" id="precioVenta" name="precioVenta" min="0.01" step="0.01" required [(ngModel)]="precioVenta">
+      <label for="stockMinimo">Stock mínimo</label>
+      <input type="number" id="stockMinimo" name="stockMinimo" min="0" step="1" required [(ngModel)]="stockMinimo">
+      <p class="ayuda">Cuando el stock sea igual o menor a este valor, el producto aparece en las alertas.</p>
+      <div class="fila-botones">
+        <button type="submit" class="boton">Guardar</button>
+        <a class="boton secundario" routerLink="/productos">Cancelar</a>
+      </div>
+    </form>
+  </section>
+</main>

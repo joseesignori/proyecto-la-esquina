@@ -1,0 +1,27 @@
+<main class="contenedor">
+  <h1>Ajuste de inventario</h1>
+  <p class="subtitulo">Corrija una diferencia de stock. Queda guardado con su motivo y su responsable.</p>
+
+  <app-avisos [ok]="ok()" [error]="error()" />
+
+  <section class="tarjeta angosta">
+    <form (ngSubmit)="registrar()">
+      <label for="idProducto">Producto</label>
+      <select id="idProducto" name="idProducto" required [(ngModel)]="idProducto">
+        <option [ngValue]="null">Seleccione…</option>
+        @for (p of productos(); track p.idProducto) {
+          <option [ngValue]="p.idProducto">{{ p.nombre }} (stock: {{ p.stockActual }})</option>
+        }
+      </select>
+      <label for="cantidad">Cantidad del ajuste</label>
+      <input type="number" id="cantidad" name="cantidad" step="1" required [(ngModel)]="cantidad">
+      <p class="ayuda">Use un número positivo para sumar (por ejemplo 5) o negativo para restar (por ejemplo -2).</p>
+      <label for="motivo">Motivo</label>
+      <textarea id="motivo" name="motivo" rows="3" maxlength="300" required
+                placeholder="Producto dañado, recuento físico distinto…" [(ngModel)]="motivo"></textarea>
+      <div class="fila-botones">
+        <button type="submit" class="boton">Registrar ajuste</button>
+      </div>
+    </form>
+  </section>
+</main>

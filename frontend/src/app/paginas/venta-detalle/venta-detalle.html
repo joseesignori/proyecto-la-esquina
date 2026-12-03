@@ -1,0 +1,45 @@
+<main class="contenedor">
+  @if (venta(); as v) {
+    <h1>Venta N° {{ v.idVenta }}</h1>
+    <p class="subtitulo">{{ v.fecha }} · atendió {{ v.atendio }}</p>
+  } @else {
+    <h1>Detalle de venta</h1>
+  }
+
+  <app-avisos [ok]="ok()" [error]="error()" [alertas]="alertas()" />
+
+  @if (venta(); as v) {
+    <section class="tarjeta">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Producto</th>
+            <th class="num">Cantidad</th>
+            <th class="num">Precio unit.</th>
+            <th class="num">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of v.detalles; track d.codigo) {
+            <tr>
+              <td>{{ d.codigo }}</td>
+              <td>{{ d.producto }}</td>
+              <td class="num">{{ d.cantidad }}</td>
+              <td class="num">{{ d.precioUnitario | number: '1.2-2' }}</td>
+              <td class="num">{{ d.subtotal | number: '1.2-2' }}</td>
+            </tr>
+          }
+          <tr class="total">
+            <td colspan="4" class="num">Total</td>
+            <td class="num">S/ {{ v.total | number: '1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="fila-botones">
+        <a class="boton" routerLink="/ventas/nueva">Registrar otra venta</a>
+        <a class="boton secundario" routerLink="/reportes/diario">Ver reporte diario</a>
+      </div>
+    </section>
+  }
+</main>

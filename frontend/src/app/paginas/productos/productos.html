@@ -1,0 +1,70 @@
+<main class="contenedor">
+  <h1>Productos y stock</h1>
+  <p class="subtitulo">Catálogo con precio, existencias y stock mínimo.</p>
+
+  <app-avisos [ok]="ok()" [error]="error()" />
+
+  <section class="tarjeta">
+    <form class="barra" (ngSubmit)="buscar()">
+      <input type="text" name="q" [(ngModel)]="texto" placeholder="Buscar por código o nombre" class="campo-busqueda">
+      <button type="submit" class="boton secundario">Buscar</button>
+      @if (auth.esPropietario()) {
+        <a class="boton empujar" routerLink="/productos/nuevo">Nuevo producto</a>
+      }
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    @if (productos().length === 0) {
+      <div class="vacio">No se encontraron productos.</div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Unidad</th>
+            <th class="num">Precio (S/)</th>
+            <th class="num">Stock</th>
+            <th class="num">Mínimo</th>
+            <th>Estado</th>
+            @if (auth.esPropietario()) {
+              <th></th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of productos(); track p.idProducto) {
+            <tr [class.fila-alerta]="p.activo && p.stockBajo" [class.fila-inactiva]="!p.activo">
+              <td>{{ p.codigo }}</td>
+              <td>{{ p.nombre }}</td>
+              <td>{{ p.categoria }}</td>
+              <td>{{ p.unidadMedida }}</td>
+              <td class="num">{{ p.precioVenta | number: '1.2-2' }}</td>
+              <td class="num">{{ p.stockActual }}</td>
+              <td class="num">{{ p.stockMinimo }}</td>
+              <td>
+                @if (!p.activo) {
+                  <span class="etiqueta-estado estado-inactivo">Inactivo</span>
+                } @else if (p.stockBajo) {
+                  <span class="etiqueta-estado estado-alerta">Stock bajo</span>
+                } @else {
+                  <span class="etiqueta-estado estado-ok">Normal</span>
+                }
+              </td>
+              @if (auth.esPropietario()) {
+                <td class="num">
+                  <a class="boton secundario chico" [routerLink]="['/productos', p.idProducto, 'editar']">Editar</a>
+                  <button type="button" class="boton peligro chico" (click)="cambiarEstado(p)">
+                    {{ p.activo ? 'Desactivar' : 'Activar' }}
+                  </button>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>

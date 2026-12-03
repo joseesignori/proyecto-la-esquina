@@ -1,0 +1,115 @@
+<main class="contenedor">
+  <h1>Reporte diario</h1>
+  <p class="subtitulo">Ventas, ingresos y productos vendidos de la fecha elegida (hora de Lima).</p>
+
+  <app-avisos [error]="error()" />
+
+  <section class="tarjeta">
+    <form class="barra" (ngSubmit)="ver()">
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha" name="fecha" [(ngModel)]="fecha" class="campo-corto">
+      <button type="submit" class="boton">Ver reporte</button>
+    </form>
+  </section>
+
+  @if (reporte(); as r) {
+    <div class="resumen">
+      <div class="dato">
+        <div class="valor">{{ r.cantidadVentas }}</div>
+        <div class="etiqueta">Ventas del día</div>
+      </div>
+      <div class="dato">
+        <div class="valor">S/ {{ r.ingresos | number: '1.2-2' }}</div>
+        <div class="etiqueta">Ingresos</div>
+      </div>
+      <div class="dato">
+        <div class="valor">{{ r.unidadesVendidas }}</div>
+        <div class="etiqueta">Unidades vendidas</div>
+      </div>
+    </div>
+
+    <section class="tarjeta">
+      <h2>Productos vendidos</h2>
+      @if (r.productosVendidos.length === 0) {
+        <div class="vacio">No hay ventas en esta fecha.</div>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Producto</th>
+              <th class="num">Unidades</th>
+              <th class="num">Importe (S/)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of r.productosVendidos; track p.codigo) {
+              <tr>
+                <td>{{ p.codigo }}</td>
+                <td>{{ p.nombre }}</td>
+                <td class="num">{{ p.cantidad }}</td>
+                <td class="num">{{ p.importe | number: '1.2-2' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+
+    <section class="tarjeta">
+      <h2>Ventas registradas</h2>
+      @if (r.ventas.length === 0) {
+        <div class="vacio">No hay ventas en esta fecha.</div>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Hora</th>
+              <th>Atendió</th>
+              <th class="num">Total (S/)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of r.ventas; track v.idVenta) {
+              <tr>
+                <td>{{ v.idVenta }}</td>
+                <td>{{ v.hora }}</td>
+                <td>{{ v.atendio }}</td>
+                <td class="num">{{ v.total | number: '1.2-2' }}</td>
+                <td class="num"><a class="boton secundario chico" [routerLink]="['/ventas', v.idVenta]">Ver</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+
+    <section class="tarjeta">
+      <h2>Productos en alerta de stock</h2>
+      @if (r.productosEnAlerta.length === 0) {
+        <div class="vacio">No hay productos en alerta.</div>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th class="num">Stock actual</th>
+              <th class="num">Stock mínimo</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of r.productosEnAlerta; track p.idProducto) {
+              <tr>
+                <td>{{ p.nombre }}</td>
+                <td class="num">{{ p.stockActual }}</td>
+                <td class="num">{{ p.stockMinimo }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+  }
+</main>

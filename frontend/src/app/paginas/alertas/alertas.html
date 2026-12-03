@@ -1,0 +1,43 @@
+<main class="contenedor">
+  <h1>Alertas de reposición</h1>
+  <p class="subtitulo">Productos con stock igual o inferior al mínimo definido.</p>
+
+  <app-avisos [error]="error()" />
+
+  <section class="tarjeta">
+    @if (productos().length === 0) {
+      <div class="vacio">No hay productos en alerta.</div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th class="num">Stock actual</th>
+            <th class="num">Stock mínimo</th>
+            @if (auth.esPropietario()) {
+              <th></th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of productos(); track p.idProducto) {
+            <tr>
+              <td>{{ p.codigo }}</td>
+              <td>{{ p.nombre }}</td>
+              <td>{{ p.categoria }}</td>
+              <td class="num"><span class="etiqueta-estado estado-alerta">{{ p.stockActual }}</span></td>
+              <td class="num">{{ p.stockMinimo }}</td>
+              @if (auth.esPropietario()) {
+                <td class="num">
+                  <a class="boton secundario chico" routerLink="/entradas" [queryParams]="{ idProducto: p.idProducto }">Reponer</a>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>

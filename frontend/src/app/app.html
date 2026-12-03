@@ -1,0 +1,43 @@
+<div class="app">
+  @if (auth.sesion(); as s) {
+    <header class="cabecera">
+      <div class="cabecera-fila">
+        <a class="rotulo" routerLink="/ventas/nueva">La Esquina</a>
+        <div class="sesion">
+          <strong>{{ s.nombreCompleto }}</strong>
+          <span class="rol">{{ s.etiquetaRol }}</span>
+          <button type="button" class="btn-salir" (click)="salir()">Salir</button>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Menú principal">
+        <div class="grupo">
+          <a class="enlace" routerLink="/ventas/nueva" routerLinkActive="activo">Nueva venta</a>
+          <a class="enlace" routerLink="/reportes/diario" routerLinkActive="activo">Reporte diario</a>
+        </div>
+        <div class="grupo">
+          <a class="enlace" routerLink="/productos" routerLinkActive="activo">Productos</a>
+          <a class="enlace" routerLink="/alertas" routerLinkActive="activo">
+            Alertas
+            @if (auth.totalAlertas() > 0) {
+              <span class="insignia">{{ auth.totalAlertas() }}</span>
+            }
+          </a>
+          @if (auth.esPropietario()) {
+            <a class="enlace" routerLink="/entradas" routerLinkActive="activo">Entradas</a>
+            <a class="enlace" routerLink="/ajustes" routerLinkActive="activo">Ajustes</a>
+            <a class="enlace" routerLink="/movimientos" routerLinkActive="activo">Movimientos</a>
+          }
+        </div>
+        @if (auth.esPropietario()) {
+          <div class="grupo">
+            <a class="enlace" routerLink="/categorias" routerLinkActive="activo">Categorías</a>
+            <a class="enlace" routerLink="/proveedores" routerLinkActive="activo">Proveedores</a>
+          </div>
+        }
+      </nav>
+    </header>
+  }
+  <div class="principal">
+    <router-outlet />
+  </div>
+</div>

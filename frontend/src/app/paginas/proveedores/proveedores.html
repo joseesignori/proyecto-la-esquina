@@ -1,0 +1,45 @@
+<main class="contenedor">
+  <h1>Proveedores</h1>
+  <p class="subtitulo">Quienes entregan mercadería a la tienda.</p>
+
+  <app-avisos [ok]="ok()" [error]="error()" />
+
+  <div class="columnas">
+    <section class="tarjeta">
+      <h2>Nuevo proveedor</h2>
+      <form (ngSubmit)="crear()">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="100" required [(ngModel)]="nombre">
+        <label for="telefono">Teléfono</label>
+        <input type="text" id="telefono" name="telefono" maxlength="20" [(ngModel)]="telefono">
+        <div class="fila-botones">
+          <button type="submit" class="boton">Agregar</button>
+        </div>
+      </form>
+    </section>
+    <section class="tarjeta">
+      <h2>Proveedores registrados</h2>
+      <table>
+        <thead><tr><th>N°</th><th>Nombre</th><th>Teléfono</th><th></th></tr></thead>
+        <tbody>
+          @for (v of proveedores(); track v.idProveedor) {
+            <tr>
+              <td>{{ v.idProveedor }}</td>
+              <td>{{ v.nombre }}</td>
+              <td>{{ v.telefono }}</td>
+              <td class="num">
+                @if (porEliminar() === v.idProveedor) {
+                  <span class="confirmar">¿Eliminar?</span>
+                  <button type="button" class="boton peligro chico" (click)="eliminar(v.idProveedor)">Sí, eliminar</button>
+                  <button type="button" class="boton secundario chico" (click)="porEliminar.set(null)">No</button>
+                } @else {
+                  <button type="button" class="boton peligro chico" (click)="porEliminar.set(v.idProveedor)">Eliminar</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </div>
+</main>
