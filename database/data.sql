@@ -62,8 +62,8 @@ ON DUPLICATE KEY UPDATE codigo = producto.codigo;
 
 -- El stock inicial queda respaldado por un ajuste del propietario,
 -- de modo que el historial de movimientos explique cada existencia.
-INSERT INTO movimiento_inventario (tipo, cantidad, motivo, id_producto, id_usuario)
-SELECT 'AJUSTE', p.stock_actual, 'Stock inicial por recuento físico',
+INSERT INTO movimiento_inventario (fecha, tipo, cantidad, motivo, id_producto, id_usuario)
+SELECT UTC_TIMESTAMP(6), 'AJUSTE', p.stock_actual, 'Stock inicial por recuento físico',
        p.id_producto, u.id_usuario
 FROM producto p
 CROSS JOIN usuario u

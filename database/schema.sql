@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS usuario (
 
 CREATE TABLE IF NOT EXISTS venta (
     id_venta INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    fecha DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
+    fecha DATETIME(6) NOT NULL,
     total DECIMAL(10,2) NOT NULL,
     id_usuario INT NOT NULL,
     CONSTRAINT fk_venta_usuario FOREIGN KEY (id_usuario)
@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS detalle_venta (
 
 CREATE TABLE IF NOT EXISTS movimiento_inventario (
     id_movimiento INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    fecha DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
+    fecha DATETIME(6) NOT NULL,
     tipo VARCHAR(10) NOT NULL,
     cantidad INT NOT NULL,
     motivo TEXT,
