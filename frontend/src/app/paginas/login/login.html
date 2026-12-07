@@ -1,19 +1,28 @@
 <main class="login-caja">
+  <section class="login-presentacion" aria-label="Bienvenida a La Esquina">
+    <div class="login-marca"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path d="M6 6h34v12H18v24H6Z" fill="white"/><path d="M26 26h16v16H26Z" fill="#68b9ef"/></svg> La Esquina</div>
+    <div class="login-mensaje"><span class="antetitulo">ABARROTES Y MÁS</span><h2>Ventas e inventario,<br>desde el mostrador.</h2><p>Los productos de siempre, con sus cuentas en orden.</p></div>
+    <small class="login-foto-nota">La Esquina · Ventas e inventario</small>
+  </section>
+  <section class="login-formulario">
   <div class="tarjeta">
-    <div class="rotulo">La Esquina</div>
-    <h1>La Esquina</h1>
-    <p class="subtitulo">Ventas e inventario de la tienda.</p>
+    <span class="antetitulo">BIENVENIDO A LA ESQUINA</span>
+    <h1>Abrir el mostrador.</h1>
+    <p class="subtitulo">Ingresa con tu cuenta de la tienda.</p>
 
     <app-avisos [error]="error()" />
 
     <form (ngSubmit)="ingresar()">
       <label for="usuario">Usuario</label>
-      <input type="text" id="usuario" name="usuario" [(ngModel)]="usuario" autocomplete="username" autofocus required>
+      <input type="text" id="usuario" name="usuario" [(ngModel)]="usuario" autocomplete="username" placeholder="Escribe tu usuario" autofocus required>
       <label for="clave">Clave</label>
-      <input type="password" id="clave" name="clave" [(ngModel)]="clave" autocomplete="current-password" required>
+      <input type="password" id="clave" name="clave" [(ngModel)]="clave" autocomplete="current-password" placeholder="Escribe tu clave" required>
       <div class="fila-botones">
         <button type="submit" class="boton ancho" [disabled]="cargando()">Ingresar</button>
       </div>
     </form>
+    <p class="login-ayuda">¿Necesitas acceso? Consulta con el propietario de la tienda.</p>
   </div>
+  <small class="login-pie">La Esquina · Sistema de gestión de tienda</small>
+  </section>
 </main>

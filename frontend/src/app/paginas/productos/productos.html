@@ -6,7 +6,7 @@
 
   <section class="tarjeta">
     <form class="barra" (ngSubmit)="buscar()">
-      <input type="text" name="q" [(ngModel)]="texto" placeholder="Buscar por código o nombre" class="campo-busqueda">
+      <input type="text" name="q" [(ngModel)]="texto" placeholder="Buscar por código o nombre" aria-label="Buscar productos por código o nombre" class="campo-busqueda">
       <button type="submit" class="boton secundario">Buscar</button>
       @if (auth.esPropietario()) {
         <a class="boton empujar" routerLink="/productos/nuevo">Nuevo producto</a>
@@ -38,7 +38,7 @@
           @for (p of productos(); track p.idProducto) {
             <tr [class.fila-alerta]="p.activo && p.stockBajo" [class.fila-inactiva]="!p.activo">
               <td>{{ p.codigo }}</td>
-              <td>{{ p.nombre }}</td>
+              <td><div class="producto-en-tabla"><app-foto-producto [codigo]="p.codigo" [nombre]="p.nombre" /><strong>{{ p.nombre }}</strong></div></td>
               <td>{{ p.categoria }}</td>
               <td>{{ p.unidadMedida }}</td>
               <td class="num">{{ p.precioVenta | number: '1.2-2' }}</td>

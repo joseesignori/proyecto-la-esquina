@@ -1,16 +1,17 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Avisos } from '../../compartido/avisos';
 import { Api, mensajeDeError } from '../../nucleo/api';
 import { Carrito } from '../../nucleo/carrito';
 import { Producto } from '../../nucleo/modelos';
+import { FotoProducto } from '../../compartido/foto-producto';
 
 
 @Component({
   selector: 'app-nueva-venta',
-  imports: [FormsModule, DecimalPipe, Avisos],
+  imports: [FormsModule, DecimalPipe, Avisos, FotoProducto],
   templateUrl: './nueva-venta.html',
 })
 export class NuevaVenta {
@@ -23,6 +24,20 @@ export class NuevaVenta {
   protected readonly cantidad = signal<number | null>(1);
   protected readonly error = signal('');
   protected readonly procesando = signal(false);
+  protected readonly busqueda = signal('');
+  protected readonly categoria = signal('');
+  protected readonly categorias = computed(() => [...new Set(this.productos().map(p => p.categoria))]);
+  protected readonly productosFiltrados = computed(() => {
+    const texto = this.busqueda().trim().toLocaleLowerCase('es');
+    return this.productos().filter(p => (!this.categoria() || p.categoria === this.categoria()) &&
+      `${p.nombre} ${p.codigo}`.toLocaleLowerCase('es').includes(texto));
+  });
+  protected readonly unidades = computed(() => this.carrito.lineas().reduce((total, l) => total + l.cantidad, 0));
+
+  protected seleccionar(producto: Producto): void {
+    this.idProducto.set(producto.idProducto);
+    this.cantidad.set(1);
+  }
 
   constructor() {
     this.cargarProductos();

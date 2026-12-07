@@ -6,11 +6,12 @@ import { Avisos } from '../../compartido/avisos';
 import { Api, mensajeDeError } from '../../nucleo/api';
 import { Auth } from '../../nucleo/auth';
 import { Producto } from '../../nucleo/modelos';
+import { FotoProducto } from '../../compartido/foto-producto';
 
 
 @Component({
   selector: 'app-productos',
-  imports: [FormsModule, RouterLink, DecimalPipe, Avisos],
+  imports: [FormsModule, RouterLink, DecimalPipe, Avisos, FotoProducto],
   templateUrl: './productos.html',
 })
 export class Productos {

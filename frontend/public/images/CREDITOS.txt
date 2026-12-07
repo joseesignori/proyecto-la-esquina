@@ -1,0 +1,8 @@
+Fotografias ilustrativas de Unsplash, almacenadas localmente para que la aplicacion no dependa de solicitudes externas al mostrarlas.
+No representan fotos exactas de los productos del inventario.
+
+tienda.jpg: https://images.unsplash.com/photo-1542838132-92c53300491e
+abarrotes.jpg: https://images.unsplash.com/photo-1604719312566-8912e9227c6a
+bebidas.jpg: https://images.unsplash.com/photo-1581636625402-29b2a704ef13
+
+productos-atlas.png: imagen generada para La Esquina. Presentaciones referenciales sin marcas; no son fotografias del inventario real.
